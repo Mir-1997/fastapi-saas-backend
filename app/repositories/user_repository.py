@@ -23,3 +23,9 @@ class UserRepository:
         }
         doc_ref.set(data)
         return {"id": doc_ref.id, **data}
+    
+    def get_by_id(self, user_id: str):
+        doc = self.collection.document(user_id).get()
+        if not doc.exists:
+            return None
+        return {"id": doc.id, **doc.to_dict()}

@@ -1,8 +1,11 @@
 fastapi
 uvicorn[standard]
-pydantic
+pydantic[email]
 pydantic-settings
 python-dotenv
+email-validator
 
 google-cloud-firestore
 firebase-admin
+passlib[bcrypt]
+python-jose[cryptography]
