@@ -11,7 +11,7 @@ router = APIRouter(prefix="/auth", tags=["Auth"])
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(payload: UserCreate):
     repo = UserRepository()
-
+    import pdb;pdb.set_trace()
     existing = repo.get_by_email(payload.email)
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
